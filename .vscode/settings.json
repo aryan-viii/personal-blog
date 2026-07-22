@@ -1,0 +1,29 @@
+{
+    "github.copilot.inlineSuggest.enable": false,
+    "editor.inlineSuggest.enabled": false,
+    
+    "python.languageServer": "Pylance",
+
+    "python.analysis.autoImportCompletions": true,
+    "python.analysis.typeCheckingMode": "basic",
+
+    "editor.formatOnSave": true,
+    "files.autoSave": "afterDelay",
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+
+    "version": "0.2.0",
+    "configurations": [
+        {
+        "name": "Extension",
+        "type": "extensionHost",
+        "request": "launch",
+        "runtimeExecutable": "${execPath}",
+        "args": [
+            "--extensionDevelopmentPath=${workspaceFolder}"
+        ]
+        }
+    ],
+
+    "emmet.includeLanguages": { "django-html": "html" }
+
+}

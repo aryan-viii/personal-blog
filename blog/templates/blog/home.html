@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Personal Blog{% endblock %}
+
+{% block content %}
+
+<h1>Latest Articles</h1>
+
+{% for article in articles %}
+
+<div class="article-card">
+
+    <h2>{{ article.title }}</h2>
+
+    <p class="date">
+        Published on {{ article.publish_date }}
+    </p>
+
+    <p>
+        {{ article.content|truncatechars:150 }}
+    </p>
+
+    <a href="{% url 'article_detail' article.pk %}" class="btn">
+        Read More
+    </a>
+
+</div>
+
+{% empty %}
+
+<div class="article-card">
+    <h2>No Articles Found</h2>
+    <p>There are no articles available yet.</p>
+</div>
+
+{% endfor %}
+
+{% endblock %}

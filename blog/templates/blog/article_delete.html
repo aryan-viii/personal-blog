@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Article{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>Delete Article</h1>
+
+    <p>
+        Are you sure you want to delete the following article?
+    </p>
+
+    <br>
+
+    <h2>{{ article.title }}</h2>
+
+    <p class="date">
+        Published on {{ article.publish_date }}
+    </p>
+
+    <br>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit" class="btn delete-btn">
+            Delete Article
+        </button>
+
+        <a href="{% url 'dashboard' %}" class="btn">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

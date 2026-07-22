@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Create Article{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>Create New Article</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Save Article
+        </button>
+
+        <a href="{% url 'dashboard' %}" class="btn">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
